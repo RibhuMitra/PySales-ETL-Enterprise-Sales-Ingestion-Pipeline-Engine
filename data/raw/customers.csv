@@ -1,0 +1,10 @@
+customer_id,name,email,join_date,city
+101, Alice Smith ,ALICE@EXAMPLE.COM,2023-01-15,New York
+102,bob johnson,bob.johnson@example.com ,2023-02-20,Los Angeles
+103,Charlie Brown,charlie@example.com,2023-03-10,
+104,Diana Prince,diana@example.com,invalid-date,Chicago
+101, Alice Smith ,ALICE@EXAMPLE.COM,2023-01-15,New York
+105,Evan Wright,evan@example.com,2023-05-01,Houston
+106,Fiona Gallagher,fiona@example.com,2023-06-12,
+107,George Clark,george@example.com,2023-07-22,Phoenix
+,Ghost User,ghost@example.com,2023-08-01,Miami

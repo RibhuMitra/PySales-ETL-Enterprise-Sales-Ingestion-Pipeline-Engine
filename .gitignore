@@ -35,3 +35,4 @@ htmlcov/
 
 # Helper scripts
 push_day.py
+make_graph_green.py
