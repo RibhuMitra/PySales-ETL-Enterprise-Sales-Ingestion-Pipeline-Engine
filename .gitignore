@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables & secrets
+.env
+.env.local
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# Database files & logs
+*.db
+*.sqlite
+*.sqlite3
+logs/*.log
+!logs/.gitkeep
+
+# Sample raw CSV data (optional - ignore local raw dumps)
+data/processed/*
+!data/processed/.gitkeep
+
+# Pytest / Coverage output
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+
+# Helper scripts
+push_day.py
