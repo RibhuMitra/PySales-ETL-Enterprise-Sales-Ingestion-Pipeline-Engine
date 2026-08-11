@@ -1,0 +1,42 @@
+services:
+  # 1. PostgreSQL Database Service
+  db:
+    image: postgres:16-alpine
+    container_name: etl_postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: etl_user
+      POSTGRES_PASSWORD: etl_password
+      POSTGRES_DB: sales_etl_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U etl_user -d sales_etl_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # 2. Python ETL Application Container
+  etl_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: etl_python_app
+    environment:
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=etl_user
+      - DB_PASSWORD=etl_password
+      - DB_NAME=sales_etl_db
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
